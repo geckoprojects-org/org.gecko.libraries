@@ -62,6 +62,7 @@ git checkout -b "initial"
 - [Jenkins Mainpage](https://devel.data-in-motion.biz/jenkins/)
 - [Jenkins GitHub-Group](https://devel.data-in-motion.biz/jenkins/job/GH/) should show `org.gecko.libraries`
 - [Jenkins org.gecko.libraries branches](https://devel.data-in-motion.biz/jenkins/job/GH/job/org.gecko.libraries/)
+- the release stages need the Jenkins credential `dim-nexus` (username/password); it is passed as `NEXUS_USER`/`NEXUS_PASSWORD` to the `-connection-settings` in `cnf/build.bnd` for the upload to the DIM Nexus
 
 ## License check
 
