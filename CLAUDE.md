@@ -12,7 +12,7 @@ OSGi bundle with correct `Export-Package`/`Import-Package` headers.
 
 ## Build & test commands
 
-Uses the Gradle wrapper with the `biz.aQute.bnd.workspace` plugin (bnd 7.1.0, **Java 17**).
+Uses the Gradle wrapper with the `biz.aQute.bnd.workspace` plugin (bnd 7.1.0, **Java 21**).
 
 - `./gradlew build` — build every wrapper bundle (this is what CI runs).
 - `./gradlew clean build release` — full build + publish to `cnf/release/` (main-branch flow).
@@ -41,7 +41,7 @@ Each library lives in a directory named after its bundle symbolic name (e.g.
 The `.project`, `.classpath`, `.settings/` files are Eclipse/bndtools metadata — do not edit by hand.
 
 ### `cnf/` — the bnd workspace configuration
-- `cnf/build.bnd` — global config shared by all projects: Java 17 source/target, group id
+- `cnf/build.bnd` — global config shared by all projects: Java 21 source/target, group id
   (`org.geckoprojects.libraries`), baselining, the `-library` includes (`geckoDIMC`,
   `geckoJacoco`), shared version properties (e.g. `lucene-version`), and the numbered
   `-plugin.N.<Name>` declarations that register each **Maven repository** the workspace reads from.
