@@ -241,4 +241,13 @@ javac.target: 21
 		name = Temp; \
 		pretty = true; \
 		local = ${build}/cache/temp
-		
+
+# DIM Nexus upload credentials, injected by Jenkins as NEXUS_USER/NEXUS_PASSWORD.
+# Unset, the entry is empty and the user settings apply.
+-connection-settings: \
+	server; \
+		id = "https://devel.data-in-motion.biz"; \
+		username = "${env;NEXUS_USER;}"; \
+		password = "${env;NEXUS_PASSWORD;}",\
+	-bnd,\
+	-maven

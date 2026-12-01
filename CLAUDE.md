@@ -76,3 +76,6 @@ built here. `buildpath.bnd` derives its build path from `required.bndrun`'s `-ru
   `docker run -it --rm -v $(pwd):/github/workspace ghcr.io/apache/skywalking-eyes/license-eye header check`
 - Branch model (see `Jenkinsfile`): `main` → full release, `snapshot` → snapshot release. Both
   are protected; changes land via PR.
+- Both release stages upload to the DIM Nexus (`dim-release` / `dim-snapshot`) with the Jenkins
+  credential `dim-nexus`, handed to bnd as `NEXUS_USER`/`NEXUS_PASSWORD` (`-connection-settings`
+  in `cnf/build.bnd`).
