@@ -6,3 +6,5 @@ build/
 bin/
 bin_test/
 /cnf/cache
+# signed release written by bnd for the Central upload (cnf/build.bnd)
+/dist/
