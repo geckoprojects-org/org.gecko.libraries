@@ -1,4 +1,4 @@
-lib.version: 6.1.0
+lib.version: 6.3.0
 
 -buildpath:  \
 	org.apache.jena:jena-core;version=${lib.version}

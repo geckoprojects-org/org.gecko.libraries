@@ -83,12 +83,9 @@
 	com.googlecode.libphonenumber;version='[9.0.26,9.0.27)',\
 	com.apicatalog.titanium.tree.io.api;version=snapshot,\
 	com.github.andrewoma.dexx.collection;version='[0.7.0,0.7.1)',\
-	com.github.ben-manes.caffeine;version='[3.2.4,3.2.5)',\
-	org.apache.commons.commons-collections4;version='[4.5.0,4.5.1)',\
 	org.apache.commons.commons-compress;version='[1.28.0,1.28.1)',\
 	org.apache.commons.commons-csv;version='[1.14.1,1.14.2)',\
 	org.apache.commons.commons-io;version='[2.22.0,2.22.1)',\
-	org.apache.commons.lang3;version='[3.20.0,3.20.1)',\
 	org.apache.commons.rdf.api;version='[0.5.0,0.5.1)',\
 	org.apache.jena.arq;version=snapshot,\
 	org.apache.jena.base;version=snapshot,\
@@ -141,4 +138,7 @@
 	org.apache.lucene.core;version=snapshot,\
 	org.apache.lucene.expressions;version=snapshot,\
 	org.apache.lucene.facet;version=snapshot,\
-	org.apache.lucene.queries;version=snapshot
+	org.apache.lucene.queries;version=snapshot,\
+	com.github.ben-manes.caffeine;version='[3.3.1,3.3.2)',\
+	org.apache.commons.commons-collections4;version='[4.6.0,4.6.1)',\
+	org.apache.commons.lang3;version='[3.22.0,3.22.1)'
