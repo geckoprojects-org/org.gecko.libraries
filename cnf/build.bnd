@@ -280,12 +280,16 @@ dist: ${workspace}/dist/bundles
 
 #   snapshot, no passphrase:  Release, DIM_Release            -> cnf/release, dim-snapshot
 #   snapshot, passphrase:     Release, DIM_Release, Sonatype  -> ... and the Central snapshots
+#                             (snapshot versions only)
 #   release (release.dir):    Release, DIM_Release, Dist      -> release.dir, dim-release, dist/bundles
 #   NEXUS_RELEASE=false keeps a release off the Nexus (trial of the Central upload).
 is-release: ${if;${def;release.dir};true}
 is-signed: ${if;${env;GNUPG_PASSPHRASE;};true}
+# Wrappers without .SNAPSHOT in their Bundle-Version get a bare Maven version; Central takes
+# those only from a release.
+is-snapshot: ${endswith;${Bundle-Version};SNAPSHOT}
 -releaserepo: Release\
-	${if;${is-release};${if;${env;NEXUS_RELEASE;true};, DIM_Release}, Dist;, DIM_Release${if;${is-signed};, Sonatype}}
+	${if;${is-release};${if;${env;NEXUS_RELEASE;true};, DIM_Release}, Dist;, DIM_Release${if;${is-signed};${if;${is-snapshot};, Sonatype}}}
 
 # Signing with the default key of the keyring in GNUPGHOME, or GPG_KEY_ID if set.
 sign-instruction: , sign;passphrase='${env;GNUPG_PASSPHRASE;}'

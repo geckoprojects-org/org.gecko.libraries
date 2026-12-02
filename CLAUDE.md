@@ -93,6 +93,9 @@ The bnd side is the `Maven Central` block at the end of `cnf/build.bnd`.
   `GNUPGHOME` (or credential `gnupg-private-key`). `-connection-settings` in `cnf/build.bnd`
   hands the logins to bnd.
 - Without `GNUPG_PASSPHRASE` nothing is signed and a snapshot only goes to the Nexus.
+- Only wrappers whose `Bundle-Version` ends in `.SNAPSHOT` go to the Central snapshot repository.
+  The others get a bare Maven version even on `snapshot` (DIM Nexus `dim-release`) and reach
+  Maven Central only through a release from `main`.
 - A release is detected by `-Drelease.dir=...`. `NEXUS_RELEASE=false` keeps it off the Nexus,
   for a trial of the Central upload.
 - Maven Central never replaces a version: `.github/scripts/prune-released.sh` drops every
