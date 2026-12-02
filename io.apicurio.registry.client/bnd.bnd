@@ -1,4 +1,5 @@
 lib.version: 3.0.0.M2
+Source-version: ${lib.version}
 
 -buildpath:  \
 	io.apicurio:apicurio-registry-client;version=${lib.version}
