@@ -132,11 +132,11 @@ com.google.guava:listenablefuture:1.0
 com.google.re2j:re2j:1.7
 com.google.re2j:re2j:jar:sources:1.7
 
-commons-codec:commons-codec:1.19.0
-org.apache.commons:commons-compress:1.27.1
-commons-io:commons-io:2.20.0
-org.bouncycastle:bcprov-jdk18on:1.82
-org.bouncycastle:bctls-jdk18on:1.82
-org.bouncycastle:bcutil-jdk18on:1.82
+commons-codec:commons-codec:1.23.0
+org.apache.commons:commons-compress:1.28.0
+commons-io:commons-io:2.22.0
+org.bouncycastle:bcprov-jdk18on:1.87
+org.bouncycastle:bctls-jdk18on:1.87
+org.bouncycastle:bcutil-jdk18on:1.87
 
 
