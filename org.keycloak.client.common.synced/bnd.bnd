@@ -29,7 +29,7 @@ lib.version: 26.0.4
       artifactId=jboss-logging;\
       scope=compile
 
-Bundle-Version: ${lib.version}
+Bundle-Version: ${lib.version}.SNAPSHOT
 Bundle-Localization: bundle
 Bundle-Name: org.keycloak.client.common.synced
 Bundle-Vendor: 

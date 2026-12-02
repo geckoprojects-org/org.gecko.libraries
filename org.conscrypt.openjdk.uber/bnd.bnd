@@ -6,7 +6,7 @@ lib.version: 2.5.2
 -includeresource: \
 	OSGI-OPT/src=@${repo;org.conscrypt:conscrypt-openjdk-uber:jar:sources;${lib.version};EXACT}
 
-Bundle-Version: ${lib.version}
+Bundle-Version: ${lib.version}.SNAPSHOT
 Bundle-Localization: bundle
 Bundle-Name: org.conscrypt.openjdk.uber
 Bundle-Vendor: Google, Inc.

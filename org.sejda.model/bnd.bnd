@@ -5,7 +5,7 @@ lib.version: 5.1.21
 -includeresource: \
 	OSGI-OPT/src=@${repo;org.sejda:sejda-model:jar:sources;${lib.version};EXACT}
 
-Bundle-Version: ${lib.version}
+Bundle-Version: ${lib.version}.SNAPSHOT
 Bundle-Localization: bundle
 Bundle-Name: Re-packaged JAR of sejda-model
 Bundle-License: AGPL 3.0

@@ -6,7 +6,7 @@ lib.version: 1.0.0.1
 -includeresource: \
 	OSGI-OPT/src=@${repo;com.github.stephenc.jcip:jcip-annotations:jar:sources;${lib.version};EXACT}
 
-Bundle-Version: ${lib.version}
+Bundle-Version: ${lib.version}-SNAPSHOT
 Bundle-Localization: bundle
 Bundle-Name: Re-packaged JAR
 Bundle-Vendor: Apache License, Version 2.0
