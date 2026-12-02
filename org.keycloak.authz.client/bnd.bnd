@@ -7,7 +7,7 @@ lib.version: 26.0.4
 	OSGI-OPT/src=@${repo;org.keycloak:keycloak-authz-client:jar:sources;${lib.version};EXACT},\
 	@${repo;org.keycloak:keycloak-authz-client;${lib.version}}!/META-INF/services/*
 
-Bundle-Version: ${lib.version}
+Bundle-Version: ${lib.version}.SNAPSHOT
 Bundle-Localization: bundle
 Bundle-Name: org.keycloak.authz.client
 Bundle-Vendor: 

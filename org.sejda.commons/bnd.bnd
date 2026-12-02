@@ -6,7 +6,7 @@ lib.version: 3.0.1
 -includeresource: \
 	OSGI-OPT/src=@${repo;org.sejda:sejda-commons:jar:sources;${lib.version};EXACT}
 
-Bundle-Version: ${lib.version}
+Bundle-Version: ${lib.version}.SNAPSHOT
 Bundle-Localization: bundle
 Bundle-Name: Re-packaged JAR of sejda.commons
 Bundle-License: Apache 2.0
