@@ -1,4 +1,4 @@
-lib.version: 1.82.2
+lib.version: 1.86.0
 
 # Wraps the UNSHADED io.grpc:grpc-netty. The official netty jars are OSGi bundles already
 # (io.netty.*) and are consumed as-is from grpc.mvn — only the grpc-netty classes need a
@@ -6,12 +6,15 @@ lib.version: 1.82.2
 # itself, under io.grpc.netty.shaded.* — there is no io.grpc.netty package in that jar.)
 # io.grpc.core discovers the NettyChannelProvider via its optional io.grpc.netty import
 # (Class.forName fallback in ManagedChannelRegistry) — no SPI-Fly needed.
+# Netty 4.2 split netty-codec up: the aggregator jar is empty now, io.netty.handler.codec
+# lives in netty-codec-base. netty-codec-compression is not on the buildpath (grpc-netty does
+# not use it) but is required at runtime, because netty-codec-http imports it non-optionally.
 
 -buildpath:  \
 	io.grpc.core;version=snapshot,\
 	io.grpc:grpc-netty;version=${lib.version},\
 	io.netty:netty-buffer,\
-	io.netty:netty-codec,\
+	io.netty:netty-codec-base,\
 	io.netty:netty-codec-http,\
 	io.netty:netty-codec-http2,\
 	io.netty:netty-common,\

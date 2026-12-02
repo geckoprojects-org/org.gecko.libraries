@@ -1,38 +1,43 @@
 # --- runtime dependencies of the io.grpc.core wrap (all ship OSGi manifests) ---
-com.google.protobuf:protobuf-java:4.35.1
-com.google.guava:guava:33.6.0-jre
+com.google.protobuf:protobuf-java:4.36.2
+com.google.guava:guava:33.7.2-jre
 com.google.guava:failureaccess:1.0.3
-com.google.code.gson:gson:2.14.0
+com.google.code.gson:gson:2.15.0
 io.perfmark:perfmark-api:0.27.0
-com.google.errorprone:error_prone_annotations:2.50.0
-org.conscrypt:conscrypt-openjdk-uber:2.6.0
+com.google.errorprone:error_prone_annotations:2.51.0
+org.conscrypt:conscrypt-openjdk-uber:2.10.0
 
 # --- grpc artifacts merged into the io.grpc.core wrap ---
-io.grpc:grpc-api:1.82.2
-io.grpc:grpc-api:jar:sources:1.82.2
-io.grpc:grpc-core:1.82.2
-io.grpc:grpc-core:jar:sources:1.82.2
-io.grpc:grpc-stub:1.82.2
-io.grpc:grpc-stub:jar:sources:1.82.2
-io.grpc:grpc-protobuf:1.82.2
-io.grpc:grpc-protobuf:jar:sources:1.82.2
-io.grpc:grpc-protobuf-lite:1.82.2
-io.grpc:grpc-protobuf-lite:jar:sources:1.82.2
-io.grpc:grpc-util:1.82.2
-io.grpc:grpc-util:jar:sources:1.82.2
+io.grpc:grpc-api:1.86.0
+io.grpc:grpc-api:jar:sources:1.86.0
+io.grpc:grpc-core:1.86.0
+io.grpc:grpc-core:jar:sources:1.86.0
+io.grpc:grpc-stub:1.86.0
+io.grpc:grpc-stub:jar:sources:1.86.0
+io.grpc:grpc-protobuf:1.86.0
+io.grpc:grpc-protobuf:jar:sources:1.86.0
+io.grpc:grpc-protobuf-lite:1.86.0
+io.grpc:grpc-protobuf-lite:jar:sources:1.86.0
+io.grpc:grpc-util:1.86.0
+io.grpc:grpc-util:jar:sources:1.86.0
 
 # --- the io.grpc.netty wrap: unshaded grpc-netty + official netty bundles ---
 # (netty jars ARE OSGi bundles — consumed as-is, no wrapping needed)
-io.grpc:grpc-netty:1.82.2
-io.grpc:grpc-netty:jar:sources:1.82.2
-io.netty:netty-buffer:4.1.133.Final
-io.netty:netty-codec:4.1.133.Final
-io.netty:netty-codec-http:4.1.133.Final
-io.netty:netty-codec-http2:4.1.133.Final
-io.netty:netty-codec-socks:4.1.133.Final
-io.netty:netty-common:4.1.133.Final
-io.netty:netty-handler:4.1.133.Final
-io.netty:netty-handler-proxy:4.1.133.Final
-io.netty:netty-resolver:4.1.133.Final
-io.netty:netty-transport:4.1.133.Final
-io.netty:netty-transport-native-unix-common:4.1.133.Final
+io.grpc:grpc-netty:1.86.0
+io.grpc:grpc-netty:jar:sources:1.86.0
+io.netty:netty-buffer:4.2.21.Final
+# netty-codec is an EMPTY aggregator since 4.2 (no classes, no Export-Package); its
+# packages moved into netty-codec-base (io.netty.handler.codec[.base64|.bytes|.json|
+# .serialization|.string]) and netty-codec-compression (io.netty.handler.codec.compression),
+# plus -protobuf/-marshalling/-xml, which grpc does not use. Do not re-add netty-codec.
+io.netty:netty-codec-base:4.2.21.Final
+io.netty:netty-codec-compression:4.2.21.Final
+io.netty:netty-codec-http:4.2.21.Final
+io.netty:netty-codec-http2:4.2.21.Final
+io.netty:netty-codec-socks:4.2.21.Final
+io.netty:netty-common:4.2.21.Final
+io.netty:netty-handler:4.2.21.Final
+io.netty:netty-handler-proxy:4.2.21.Final
+io.netty:netty-resolver:4.2.21.Final
+io.netty:netty-transport:4.2.21.Final
+io.netty:netty-transport-native-unix-common:4.2.21.Final
