@@ -1,7 +1,4 @@
 lib.version: 1.3.2.Final
-Source-version: ${lib.version}
-
-
 
 -buildpath:  \
 	io.apicurio:apicurio-registry-rest-client;version=${lib.version}
@@ -9,7 +6,7 @@ Source-version: ${lib.version}
 -includeresource: \
 	OSGI-OPT/src=@${repo;io.apicurio:apicurio-registry-rest-client:jar:sources;${lib.version};EXACT}
 
-Bundle-Version: ${versionmask;===;${lib.version}}.SNAPSHOT
+Bundle-Version: ${lib.version}-SNAPSHOT
 Bundle-Localization: bundle
 Bundle-Name: Re-packaged JAR
 Bundle-Vendor: Apicurio
