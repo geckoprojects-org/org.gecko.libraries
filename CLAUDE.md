@@ -36,8 +36,12 @@ Each library lives in a directory named after its bundle symbolic name (e.g.
   when multiple jars share a package).
 - `-includeresource` — pulls extra files (sources into `OSGI-OPT/src`, `META-INF/services`,
   `META-INF/versions`, etc.) directly out of the resolved Maven jars via the `${repo;...}` macro.
-- `Bundle-Version` — always `${lib.version}.SNAPSHOT` (`${lib.version}-SNAPSHOT` when the version
-  already has a qualifier, e.g. `3.0.0.M2`); a release strips the suffix.
+- `Bundle-Version` — always a snapshot; a release strips the suffix:
+  - `${lib.version}.SNAPSHOT` for a three-segment version;
+  - `${versionmask;===;${lib.version}}.SNAPSHOT` to drop a fourth segment such as `.Final`
+    (released as `1.3.2`);
+  - `${lib.version}-SNAPSHOT` to keep a milestone qualifier (`3.0.0.M2` is released as such).
+- `Source-version: ${lib.version}` — the upstream version, where `Bundle-Version` differs from it.
 
 The `.project`, `.classpath`, `.settings/` files are Eclipse/bndtools metadata — do not edit by hand.
 
