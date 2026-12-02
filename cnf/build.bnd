@@ -242,12 +242,52 @@ javac.target: 21
 		pretty = true; \
 		local = ${build}/cache/temp
 
-# DIM Nexus upload credentials, injected by Jenkins as NEXUS_USER/NEXUS_PASSWORD.
-# Unset, the entry is empty and the user settings apply.
+# Upload credentials, injected by Jenkins: NEXUS_USER/NEXUS_PASSWORD for the DIM Nexus,
+# CS_USERNAME/CS_PASSWORD (Central Portal user token) for the Maven Central snapshots.
+# Unset, the entries are empty and the user settings apply.
 -connection-settings: \
 	server; \
 		id = "https://devel.data-in-motion.biz"; \
 		username = "${env;NEXUS_USER;}"; \
 		password = "${env;NEXUS_PASSWORD;}",\
+	server; \
+		id = "https://production.portal.central.sonatype.com"; \
+		username = "${env;CS_USERNAME;}"; \
+		password = "${env;CS_PASSWORD;}",\
 	-bnd,\
 	-maven
+
+# --- Maven Central ---
+# The geckoDIMC library's own Central setup (OSSRH staging) is off; this replaces it.
+mavenCentral: false
+
+# Snapshots go to the Portal's snapshot repository.
+-plugin.30.Sonatype: \
+	aQute.bnd.repository.maven.provider.MavenBndRepository; \
+		snapshotUrl = "https://production.portal.central.sonatype.com/repository/maven-snapshots/"; \
+		releaseUrl = "https://repo.maven.apache.org/maven2/"; \
+		index = ${.}/sonatype.mvn; \
+		name = "Sonatype"
+
+# A release is written signed into dist/bundles; the Jenkinsfile uploads that to the Portal.
+dist: ${workspace}/dist/bundles
+-plugin.31.Dist: \
+	aQute.bnd.repository.maven.provider.MavenBndRepository; \
+		releaseUrl = "${fileuri;${dist}}"; \
+		snapshotUrl = "${fileuri;${dist}}"; \
+		noupdateOnRelease = true; \
+		name = "Dist"
+
+#   snapshot, no passphrase:  Release, DIM_Release            -> cnf/release, dim-snapshot
+#   snapshot, passphrase:     Release, DIM_Release, Sonatype  -> ... and the Central snapshots
+#   release (release.dir):    Release, DIM_Release, Dist      -> release.dir, dim-release, dist/bundles
+#   NEXUS_RELEASE=false keeps a release off the Nexus (trial of the Central upload).
+is-release: ${if;${def;release.dir};true}
+is-signed: ${if;${env;GNUPG_PASSPHRASE;};true}
+-releaserepo: Release\
+	${if;${is-release};${if;${env;NEXUS_RELEASE;true};, DIM_Release}, Dist;, DIM_Release${if;${is-signed};, Sonatype}}
+
+# Signing with the default key of the keyring in GNUPGHOME, or GPG_KEY_ID if set.
+sign-instruction: , sign;passphrase='${env;GNUPG_PASSPHRASE;}'
+-maven-release: pom${if;${is-signed};${sign-instruction}}
+gpg: gpg ${if;${env;GPG_KEY_ID;};--local-user ${env;GPG_KEY_ID}} --pinentry-mode loopback --batch

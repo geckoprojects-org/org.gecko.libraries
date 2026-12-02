@@ -76,6 +76,29 @@ built here. `buildpath.bnd` derives its build path from `required.bndrun`'s `-ru
   `docker run -it --rm -v $(pwd):/github/workspace ghcr.io/apache/skywalking-eyes/license-eye header check`
 - Branch model (see `Jenkinsfile`): `main` → full release, `snapshot` → snapshot release. Both
   are protected; changes land via PR.
-- Both release stages upload to the DIM Nexus (`dim-release` / `dim-snapshot`) with the Jenkins
-  credential `dim-nexus`, handed to bnd as `NEXUS_USER`/`NEXUS_PASSWORD` (`-connection-settings`
-  in `cnf/build.bnd`).
+
+## Publishing
+
+Jenkins publishes (`Jenkinsfile`, taken from `geckoprojects-org/paho`); GitHub Actions only builds.
+The bnd side is the `Maven Central` block at the end of `cnf/build.bnd`.
+
+| Branch | Version | Goes to |
+|---|---|---|
+| `snapshot` | `<version>-SNAPSHOT` | DIM Nexus `dim-snapshot` and the Maven Central snapshot repository (`https://central.sonatype.com/repository/maven-snapshots/`) |
+| `main` | bare version | DIM Nexus `dim-release` and, signed, `dist/bundles`, which is uploaded to the Sonatype Central Portal as one deployment |
+
+- Jenkins needs the credentials `dim-nexus` (`NEXUS_USER`/`NEXUS_PASSWORD`) and
+  `central-portal-token` (`CS_USERNAME`/`CS_PASSWORD`), the signing passphrase as
+  `GNUPG_PASSPHRASE` (environment, or credential `gnupg-passphrase`) and the signing key in
+  `GNUPGHOME` (or credential `gnupg-private-key`). `-connection-settings` in `cnf/build.bnd`
+  hands the logins to bnd.
+- Without `GNUPG_PASSPHRASE` nothing is signed and a snapshot only goes to the Nexus.
+- A release is detected by `-Drelease.dir=...`. `NEXUS_RELEASE=false` keeps it off the Nexus,
+  for a trial of the Central upload.
+- Maven Central never replaces a version: `.github/scripts/prune-released.sh` drops every
+  version Central already serves from `dist/bundles` before the upload, so a `main` build only
+  releases what is new. A changed wrapper therefore needs a new `Bundle-Version`.
+- The upload waits for *Publish* at <https://central.sonatype.com/publishing>
+  (`SONATYPE_PUBLISHING_TYPE=AUTOMATIC` publishes right away).
+- Central purges snapshots after 90 days; consumers that must not use the DIM Nexus should
+  depend on released versions.
