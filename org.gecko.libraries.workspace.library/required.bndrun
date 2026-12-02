@@ -42,9 +42,6 @@
 	bnd.identity;id='io.grpc.netty',\
 	bnd.identity;id='com.github.stepenc.jcip'
 -runbundles: \
-	com.fasterxml.jackson.core.jackson-annotations;version='[2.19.2,2.19.3)',\
-	com.fasterxml.jackson.core.jackson-core;version='[2.19.2,2.19.3)',\
-	com.fasterxml.jackson.core.jackson-databind;version='[2.19.2,2.19.3)',\
 	com.github.luben.zstd-jni;version='[1.5.7,1.5.8)',\
 	com.google.guava.failureaccess;version='[1.0.3,1.0.4)',\
 	com.squareup.okhttp3;version=snapshot,\
@@ -140,4 +137,7 @@
 	org.apache.lucene.expressions;version='[10.5.0,10.5.1)',\
 	org.apache.lucene.facet;version='[10.5.0,10.5.1)',\
 	org.apache.lucene.queries;version='[10.5.0,10.5.1)',\
-	org.apache.commons.commons-codec;version='[1.23.0,1.23.1)'
+	org.apache.commons.commons-codec;version='[1.23.0,1.23.1)',\
+	com.fasterxml.jackson.core.jackson-annotations;version='[2.23.0,2.23.1)',\
+	com.fasterxml.jackson.core.jackson-core;version='[2.23.0,2.23.1)',\
+	com.fasterxml.jackson.core.jackson-databind;version='[2.23.0,2.23.1)'
