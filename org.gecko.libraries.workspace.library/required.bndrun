@@ -42,12 +42,10 @@
 	bnd.identity;id='io.grpc.netty',\
 	bnd.identity;id='com.github.stepenc.jcip'
 -runbundles: \
-	com.github.luben.zstd-jni;version='[1.5.7,1.5.8)',\
 	com.google.guava.failureaccess;version='[1.0.3,1.0.4)',\
 	com.squareup.okhttp3;version=snapshot,\
 	com.squareup.okio;version='[3.16.0,3.16.1)',\
 	io.minio;version=snapshot,\
-	lz4-java;version='[1.8.0,1.8.1)',\
 	org.apache.kafka.clients;version=snapshot,\
 	org.jetbrains.kotlin;version=snapshot,\
 	org.jsr-305;version='[3.0.2,3.0.3)',\
@@ -141,4 +139,6 @@
 	org.apache.lucene.queries;version=snapshot,\
 	com.github.ben-manes.caffeine;version='[3.3.1,3.3.2)',\
 	org.apache.commons.commons-collections4;version='[4.6.0,4.6.1)',\
-	org.apache.commons.lang3;version='[3.22.0,3.22.1)'
+	org.apache.commons.lang3;version='[3.22.0,3.22.1)',\
+	com.github.luben.zstd-jni;version='[1.6.0,1.6.1)',\
+	lz4-java;version='[1.15.0,1.15.1)'
