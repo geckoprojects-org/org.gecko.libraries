@@ -89,15 +89,6 @@ javac.target: 21
         readOnly=true; \
         poll.time=-1; \
         name="Tess4j"
--plugin.16.MCP: \
-    aQute.bnd.repository.maven.provider.MavenBndRepository; \
-        snapshotUrl="https://oss.sonatype.org/content/repositories/snapshots/"; \
-        releaseUrl=https://repo.maven.apache.org/maven2/; \
-        index=${.}/library_specific/model-context-protocol.mvn; \
-        readOnly=true; \
-        poll.time=-1; \
-        name="MCP"
-
 -plugin.15.Kotlin: \
     aQute.bnd.repository.maven.provider.MavenBndRepository; \
         snapshotUrl="https://oss.sonatype.org/content/repositories/snapshots/"; \
