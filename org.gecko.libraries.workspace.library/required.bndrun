@@ -78,7 +78,6 @@
 	org.apache.lucene.spatial;version=snapshot,\
 	org.apache.lucene.suggest;version=snapshot,\
 	org.locationtech.spatial4j;version='[0.8.0,0.8.1)',\
-	com.googlecode.libphonenumber;version='[9.0.26,9.0.27)',\
 	com.apicatalog.titanium.tree.io.api;version=snapshot,\
 	com.github.andrewoma.dexx.collection;version='[0.7.0,0.7.1)',\
 	org.apache.commons.commons-compress;version='[1.28.0,1.28.1)',\
@@ -95,7 +94,6 @@
 	org.apache.jena.rdfconnection;version=snapshot,\
 	org.apache.jena.shacl;version=snapshot,\
 	org.roaringbitmap.roaringbitmap;version=snapshot,\
-	com.google.errorprone.annotations;version='[2.51.0,2.51.1)',\
 	com.google.guava;version='[33.7.2,33.7.3)',\
 	io.grpc.core;version=snapshot,\
 	io.grpc.netty;version=snapshot,\
@@ -141,4 +139,7 @@
 	org.apache.commons.commons-collections4;version='[4.6.0,4.6.1)',\
 	org.apache.commons.lang3;version='[3.22.0,3.22.1)',\
 	com.github.luben.zstd-jni;version='[1.6.0,1.6.1)',\
-	lz4-java;version='[1.15.0,1.15.1)'
+	lz4-java;version='[1.15.0,1.15.1)',\
+	com.google.errorprone.annotations;version='[2.53.0,2.53.1)',\
+	com.googlecode.libphonenumber;version='[9.0.44,9.0.45)',\
+	org.jspecify.jspecify;version='[1.0.1,1.0.2)'

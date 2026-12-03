@@ -1,0 +1,8 @@
+-runfw: org.apache.felix.framework;version='[7.0.5,7.0.5]'
+-runee: JavaSE-17
+-runrequires: bnd.identity;id='net.datafaker'
+-runbundles: \
+	com.google.errorprone.annotations;version='[2.53.0,2.53.1)',\
+	com.googlecode.libphonenumber;version='[9.0.44,9.0.45)',\
+	net.datafaker;version=snapshot,\
+	org.jspecify.jspecify;version='[1.0.1,1.0.2)'
