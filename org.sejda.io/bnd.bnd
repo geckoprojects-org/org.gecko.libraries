@@ -6,7 +6,7 @@ lib.version: 4.0.0.M4
 -includeresource: \
 	OSGI-OPT/src=@${repo;org.sejda:sejda-io:jar:sources;${lib.version};EXACT}
 
-Bundle-Version: ${lib.version}
+Bundle-Version: ${lib.version}-SNAPSHOT
 Bundle-Localization: bundle
 Bundle-Name: Re-packaged JAR of sejda-io
 Bundle-License: Apache 2.0

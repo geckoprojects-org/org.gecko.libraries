@@ -49,7 +49,7 @@ lib.version: 26.0.4
       version=${lib.version};\
       scope=compile
 
-Bundle-Version: ${lib.version}
+Bundle-Version: ${lib.version}.SNAPSHOT
 Bundle-Localization: bundle
 Bundle-Name: org.keycloak.admin.client
 Bundle-SymbolicName: org.keycloak.admin.client

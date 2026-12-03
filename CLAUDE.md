@@ -36,7 +36,9 @@ Each library lives in a directory named after its bundle symbolic name (e.g.
   when multiple jars share a package).
 - `-includeresource` — pulls extra files (sources into `OSGI-OPT/src`, `META-INF/services`,
   `META-INF/versions`, etc.) directly out of the resolved Maven jars via the `${repo;...}` macro.
-- `Bundle-Version` — usually `${lib.version}.SNAPSHOT`.
+- `Bundle-Version` — always a snapshot: `${lib.version}.SNAPSHOT`, or `${lib.version}-SNAPSHOT`
+  when the version already has a fourth segment (`1.0.0.1`, `3.0.0.M2`, `1.3.2.Final`). A release
+  strips the suffix, so the bundle is released with the upstream version.
 
 The `.project`, `.classpath`, `.settings/` files are Eclipse/bndtools metadata — do not edit by hand.
 
@@ -93,9 +95,8 @@ The bnd side is the `Maven Central` block at the end of `cnf/build.bnd`.
   `GNUPGHOME` (or credential `gnupg-private-key`). `-connection-settings` in `cnf/build.bnd`
   hands the logins to bnd.
 - Without `GNUPG_PASSPHRASE` nothing is signed and a snapshot only goes to the Nexus.
-- Only wrappers whose `Bundle-Version` ends in `.SNAPSHOT` go to the Central snapshot repository.
-  The others get a bare Maven version even on `snapshot` (DIM Nexus `dim-release`) and reach
-  Maven Central only through a release from `main`.
+- Only wrappers whose `Bundle-Version` ends in `SNAPSHOT` go to the Central snapshot repository;
+  without it a wrapper gets a bare Maven version even on `snapshot`.
 - A release is detected by `-Drelease.dir=...`. `NEXUS_RELEASE=false` keeps it off the Nexus,
   for a trial of the Central upload.
 - Maven Central never replaces a version: `.github/scripts/prune-released.sh` drops every

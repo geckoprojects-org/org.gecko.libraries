@@ -6,7 +6,7 @@ lib.version: 0.18.0
 -includeresource: \
 	OSGI-OPT/src=@${repo;io.modelcontextprotocol.sdk:mcp-json-jackson2:jar:sources;${lib.version};EXACT}
 
-Bundle-Version: ${lib.version}
+Bundle-Version: ${lib.version}.SNAPSHOT
 Bundle-Localization: bundle
 Bundle-Name: Re-packaged JAR of io.modelcontextprotocol.sdk:mcp-json-jackson2
 Bundle-Vendor: Anthropic
