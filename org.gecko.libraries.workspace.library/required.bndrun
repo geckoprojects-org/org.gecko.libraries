@@ -43,8 +43,6 @@
 	bnd.identity;id='com.github.stepenc.jcip'
 -runbundles: \
 	com.google.guava.failureaccess;version='[1.0.3,1.0.4)',\
-	com.squareup.okhttp3;version=snapshot,\
-	com.squareup.okio;version='[3.16.0,3.16.1)',\
 	io.minio;version=snapshot,\
 	org.apache.kafka.clients;version=snapshot,\
 	org.jetbrains.kotlin;version=snapshot,\
@@ -118,9 +116,6 @@
 	org.objectweb.asm.commons;version='[9.10.1,9.10.2)',\
 	org.objectweb.asm.tree;version='[9.10.1,9.10.2)',\
 	com.github.stepenc.jcip;version=snapshot,\
-	bcprov;version='[1.87.0,1.87.1)',\
-	bctls;version='[1.87.0,1.87.1)',\
-	bcutil;version='[1.87.0,1.87.1)',\
 	org.apache.commons.commons-codec;version='[1.23.0,1.23.1)',\
 	com.fasterxml.jackson.core.jackson-annotations;version='[2.23.0,2.23.1)',\
 	com.fasterxml.jackson.core.jackson-core;version='[2.23.0,2.23.1)',\
@@ -142,4 +137,6 @@
 	lz4-java;version='[1.15.0,1.15.1)',\
 	com.google.errorprone.annotations;version='[2.53.0,2.53.1)',\
 	com.googlecode.libphonenumber;version='[9.0.44,9.0.45)',\
-	org.jspecify.jspecify;version='[1.0.1,1.0.2)'
+	org.jspecify.jspecify;version='[1.0.1,1.0.2)',\
+	com.squareup.okhttp3;version='[5.5.1,5.5.2)',\
+	com.squareup.okio;version='[3.18.2,3.18.3)'

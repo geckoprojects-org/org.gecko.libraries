@@ -2,3 +2,6 @@ io.minio:minio:9.0.4
 io.minio:minio:jar:sources:9.0.4
 org.simpleframework:simple-xml:2.7.1
 org.simpleframework:simple-xml:jar:sources:2.7.1
+
+com.squareup.okhttp3:okhttp-jvm:5.5.1
+com.squareup.okio:okio-jvm:3.18.2
