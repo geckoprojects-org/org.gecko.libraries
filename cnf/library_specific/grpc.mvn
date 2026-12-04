@@ -5,7 +5,9 @@ com.google.guava:failureaccess:1.0.3
 com.google.code.gson:gson:2.15.0
 io.perfmark:perfmark-api:0.27.0
 com.google.errorprone:error_prone_annotations:2.53.0
-org.conscrypt:conscrypt-openjdk-uber:2.10.0
+
+#Listed already in central.mvn
+#org.conscrypt:conscrypt-openjdk-uber:2.10.0
 
 # --- grpc artifacts merged into the io.grpc.core wrap ---
 io.grpc:grpc-api:1.86.0

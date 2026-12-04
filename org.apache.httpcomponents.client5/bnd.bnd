@@ -1,4 +1,5 @@
-lib.version: 5.4.2
+lib.version: 5.6.5
+core.version: 5.4.4
 
 -buildpath:  \
 	org.apache.httpcomponents.client5:httpclient5;version=${lib.version}
@@ -11,23 +12,35 @@ lib.version: 5.4.2
     org.apache.hc.core5;\
       groupId=org.apache.httpcomponents.core5;\
       artifactId=httpcore5;\
-      version=5.3.3;\
+      version=${core.version};\
       scope=compile,\
     org.apache.hc.core5-h2;\
       groupId=org.apache.httpcomponents.core5;\
       artifactId=httpcore5-h2;\
-      version=5.3.3;\
+      version=${core.version};\
       scope=compile,\
-    org.brotli;\
-      groupId=org.brotli;\
-      artifactId=dec;\
-      version=0.1.2;\
+    org.apache.commons.compress;\
+      groupId=org.apache.commons;\
+      artifactId=commons-compress;\
+      version=1.28.0;\
+      optional=true;\
+      scope=compile,\
+    com.github.luben.zstd;\
+      groupId=com.github.luben;\
+      artifactId=zstd-jni;\
+      version=1.5.7-4;\
+      optional=true;\
+      scope=compile,\
+    com.aayushatharva.brotli4j;\
+      groupId=com.aayushatharva.brotli4j;\
+      artifactId=brotli4j;\
+      version=1.20.0;\
       optional=true;\
       scope=compile,\
     org.conscrypt;\
       groupId=org.conscrypt;\
       artifactId=conscrypt-openjdk-uber;\
-      version=2.5.2;\
+      version=2.10.0;\
       optional=true;\
       scope=compile,\
 
@@ -42,3 +55,22 @@ Bundle-Vendor: Apache
 Bundle-SymbolicName: org.apache.httpcomponents.client5
 
 Export-Package: org.apache.hc.client5.http.*
+
+# All compression/TLS backends are optional Maven deps upstream. Note that bnd also turns a
+# literal Class.forName("x.y.Z") into an Import-Package, so the runtime feature-detection in
+# BrotliDecompressingEntity and UnixDomainSocketFactory pulls in org.brotli.dec and
+# org.newsclub.net.unix even though neither is a compile-time dependency any more.
+# jdk.net (DefaultHttpClientConnectionOperator) is not exported by the system bundle.
+# Everything here is absent from the POM or JDK-internal, so none of it may be mandatory.
+# Not listed: org.tukaani.xz and the commons-compress sub-packages reach Class.forName only
+# through a helper, so bnd never imports them and an instruction for them is reported unused.
+# Left mandatory on purpose: org.slf4j and org.ietf.jgss.
+Import-Package: \
+	com.aayushatharva.brotli4j*;'resolution:'=optional,\
+	com.github.luben.zstd*;'resolution:'=optional,\
+	org.apache.commons.compress*;'resolution:'=optional,\
+	org.brotli*;'resolution:'=optional,\
+	org.newsclub*;'resolution:'=optional,\
+	org.conscrypt*;'resolution:'=optional,\
+	jdk.net*;'resolution:'=optional,\
+	*

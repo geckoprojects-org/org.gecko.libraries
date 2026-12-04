@@ -8,7 +8,6 @@
 	bnd.identity;id='com.apicatalog.titanium.json.ld',\
 	bnd.identity;id='com.dynatrace.hash4j',\
 	bnd.identity;id='net.datafaker',\
-	bnd.identity;id='org.conscrypt.openjdk.uber',\
 	bnd.identity;id='org.eclipse.paho.mqttv5.client',\
 	bnd.identity;id='org.gecko.ucar.netcdf',\
 	bnd.identity;id='org.gecko.ucar.units',\
@@ -40,7 +39,8 @@
 	bnd.identity;id='org.apache.jena.rdfconnection',\
 	bnd.identity;id='io.grpc.core',\
 	bnd.identity;id='io.grpc.netty',\
-	bnd.identity;id='com.github.stepenc.jcip'
+	bnd.identity;id='com.github.stepenc.jcip',\
+	bnd.identity;id='org.conscrypt'
 -runbundles: \
 	com.google.guava.failureaccess;version='[1.0.3,1.0.4)',\
 	io.minio;version=snapshot,\
@@ -58,7 +58,6 @@
 	com.dynatrace.hash4j;version=snapshot,\
 	net.datafaker;version=snapshot,\
 	org.apache.aries.spifly.dynamic.framework.extension;version='[1.3.7,1.3.8)',\
-	org.conscrypt.openjdk.uber;version=snapshot,\
 	org.eclipse.paho.mqttv5.client;version=snapshot,\
 	org.gecko.ucar.netcdf;version=snapshot,\
 	org.gecko.ucar.units;version=snapshot,\
@@ -139,4 +138,5 @@
 	com.googlecode.libphonenumber;version='[9.0.44,9.0.45)',\
 	org.jspecify.jspecify;version='[1.0.1,1.0.2)',\
 	com.squareup.okhttp3;version='[5.5.1,5.5.2)',\
-	com.squareup.okio;version='[3.18.2,3.18.3)'
+	com.squareup.okio;version='[3.18.2,3.18.3)',\
+	org.conscrypt;version='[2.10.0,2.10.1)'
