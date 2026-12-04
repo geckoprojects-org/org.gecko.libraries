@@ -1,4 +1,4 @@
-lib.version: 26.0.4
+lib.version: 26.0.13
 
 -buildpath:  \
 	org.keycloak:keycloak-client-common-synced;version=${lib.version}
@@ -20,11 +20,7 @@ lib.version: 26.0.4
       groupId=org.eclipse.microprofile.openapi;\
       artifactId=microprofile-openapi-api;\
       scope=compile,\
-    jakarta.activation,\
-      groupId=jakarta.activation;\
-      artifactId=jakarta.activation-api;\
-      scope=compile,\
-    jboss.logging,\
+    jboss.logging;\
       groupId=org.jboss.logging;\
       artifactId=jboss-logging;\
       scope=compile

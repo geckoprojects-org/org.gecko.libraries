@@ -1,4 +1,4 @@
-lib.version: 26.0.4
+lib.version: 26.0.13
 
 -buildpath:  \
 	org.keycloak:keycloak-authz-client;version=${lib.version}
@@ -6,6 +6,38 @@ lib.version: 26.0.4
 -includeresource: \
 	OSGI-OPT/src=@${repo;org.keycloak:keycloak-authz-client:jar:sources;${lib.version};EXACT},\
 	@${repo;org.keycloak:keycloak-authz-client;${lib.version}}!/META-INF/services/*
+
+# Without this block bnd derives the published pom from -buildpath, which makes the wrapper
+# depend on the very artifact it repackages (plus the geckoDIMC annotation jars). Mirrors the
+# compile-scope dependencies of keycloak-authz-client; upstream's provided-scope jackson-core,
+# -databind and -annotations and its runtime-scope commons-logging-jboss-logging are left to
+# the consumer, as in the sibling wrappers.
+-maven-dependencies: \
+    keycloak.client.common.synced;\
+      groupId=org.keycloak;\
+      artifactId=keycloak-client-common-synced;\
+      version=${lib.version};\
+      scope=compile,\
+    httpclient;\
+      groupId=org.apache.httpcomponents;\
+      artifactId=httpclient;\
+      scope=compile,\
+    jboss.logging;\
+      groupId=org.jboss.logging;\
+      artifactId=jboss-logging;\
+      scope=compile,\
+    jackson.datatype.jdk8;\
+      groupId=com.fasterxml.jackson.datatype;\
+      artifactId=jackson-datatype-jdk8;\
+      scope=compile,\
+    jackson.datatype.jsr310;\
+      groupId=com.fasterxml.jackson.datatype;\
+      artifactId=jackson-datatype-jsr310;\
+      scope=compile,\
+    eclipse.microprofile.openapi;\
+      groupId=org.eclipse.microprofile.openapi;\
+      artifactId=microprofile-openapi-api;\
+      scope=compile
 
 Bundle-Version: ${lib.version}.SNAPSHOT
 Bundle-Localization: bundle
