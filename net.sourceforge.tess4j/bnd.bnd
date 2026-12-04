@@ -1,4 +1,4 @@
-lib.version: 5.16.0
+lib.version: 5.21.0
 
 -buildpath:  \
 	net.sourceforge.tess4j:tess4j;version=${lib.version}

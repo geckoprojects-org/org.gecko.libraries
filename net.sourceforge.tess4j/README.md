@@ -1,4 +1,4 @@
-# [Tess4J Tesseract For Java](https://mvnrepository.com/artifact/net.sourceforge.tess4j/tess4j) » [5.16.0](https://mvnrepository.com/artifact/net.sourceforge.tess4j/tess4j/5.16.0)
+# [Tess4J Tesseract For Java](https://mvnrepository.com/artifact/net.sourceforge.tess4j/tess4j) » [5.21.0](https://mvnrepository.com/artifact/net.sourceforge.tess4j/tess4j/5.21.0)
 
 ## Description
 
