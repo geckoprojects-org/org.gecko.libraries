@@ -1,4 +1,4 @@
-lib.version: 1.21.1
+lib.version: 1.25.0
 
 -buildpath:  \
 	net.sourceforge.lept4j:lept4j;version=${lib.version}
