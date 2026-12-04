@@ -1,11 +1,13 @@
-org.sejda:sejda-core:5.1.21
-org.sejda:sejda-core:jar:sources:5.1.21
+org.sejda:sejda-core:6.0.0.M9
+org.sejda:sejda-core:jar:sources:6.0.0.M9
 
-org.sejda:sejda-model:5.1.21
-org.sejda:sejda-model:jar:sources:5.1.21
+org.sejda:sejda-model:6.0.0.M9
+org.sejda:sejda-model:jar:sources:6.0.0.M9
 
 org.sejda:sejda-commons:3.0.1
 org.sejda:sejda-commons:jar:sources:3.0.1
 
-org.sejda:sejda-io:4.0.0.M4
-org.sejda:sejda-io:jar:sources:4.0.0.M4
+org.sejda:sejda-io:6.0.0.M3
+org.sejda:sejda-io:jar:sources:6.0.0.M3
+
+jakarta.validation:jakarta.validation-api:3.0.2

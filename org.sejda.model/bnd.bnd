@@ -1,4 +1,4 @@
-lib.version: 5.1.21
+lib.version: 6.0.0.M9
 
 -buildpath: org.sejda:sejda-model;version=${lib.version}
 	
