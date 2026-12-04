@@ -1,0 +1,12 @@
+-runfw: org.apache.felix.framework;version='[7.0.5,7.0.5]'
+-runee: JavaSE-25
+-runrequires: bnd.identity;id='org.sejda.model'
+-runbundles: \
+	org.sejda.commons;version=snapshot,\
+	slf4j.api;version='[1.7.36,1.7.37)',\
+	slf4j.simple;version='[1.7.36,1.7.37)',\
+	org.sejda.io;version=snapshot,\
+	jakarta.validation.jakarta.validation-api;version='[3.0.2,3.0.3)',\
+	org.apache.commons.commons-io;version='[2.22.0,2.22.1)',\
+	org.apache.commons.lang3;version='[3.22.0,3.22.1)',\
+	org.sejda.model;version=snapshot

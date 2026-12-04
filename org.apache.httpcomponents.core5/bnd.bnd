@@ -1,4 +1,4 @@
-lib.version: 5.3.3
+lib.version: 5.4.4
 
 -buildpath:  \
 	org.apache.httpcomponents.core5:httpcore5;version=${lib.version}
@@ -13,3 +13,9 @@ Bundle-Vendor: Apache
 Bundle-SymbolicName: org.apache.httpcomponents.core5
 
 Export-Package: org.apache.hc.core5.*
+
+# 5.4.x references jdk.net.ExtendedSocketOptions/Sockets (guarded, via ReflectionUtils).
+# jdk.* is not exported by the system bundle by default, so keep the import optional.
+Import-Package: \
+	jdk.net*;'resolution:'=optional,\
+	*

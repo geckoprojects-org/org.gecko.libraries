@@ -1,4 +1,4 @@
-lib.version: 1.82.2
+lib.version: 1.86.0
 
 # One bundle for the whole io.grpc.* runtime core: grpc-api/-core/-stub/-protobuf(-lite)/-util.
 # io.grpc is a split package across the upstream jars, and the grpc-util LoadBalancers

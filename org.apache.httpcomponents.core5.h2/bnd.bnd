@@ -1,4 +1,4 @@
-lib.version: 5.3.3
+lib.version: 5.4.4
 
 -buildpath:  \
 	org.apache.httpcomponents.core5:httpcore5-h2;version=${lib.version}
@@ -12,7 +12,7 @@ lib.version: 5.3.3
     org.conscrypt;\
       groupId=org.conscrypt;\
       artifactId=conscrypt-openjdk-uber;\
-      version=2.5.2;\
+      version=2.10.0;\
       optional=true;\
       scope=compile,\
 
@@ -26,3 +26,4 @@ Bundle-Vendor: Apache
 Bundle-SymbolicName: org.apache.httpcomponents.core5.h2
 
 Export-Package: org.apache.hc.core5.http2.*
+Import-Package: org.conscrypt*;'resolution:'=optional, *

@@ -1,4 +1,4 @@
-lib.version: 3.8.0
+lib.version: 4.4.0
 
 -buildpath:  \
 	org.apache.kafka:kafka-clients;version=${lib.version}
@@ -12,15 +12,25 @@ Bundle-Localization: bundle
 Bundle-Name: Kafka Clients Repackaged
 Bundle-Vendor: Data In Motion consulting GmbH
 
+# Kafka 4.x ships shaded protobuf/OpenTelemetry/commons-net under org.apache.kafka.shaded.*.
+# They are used internally (client telemetry, CidrUtils -> SubnetUtils), so they must stay
+# in the bundle, but they are not our API: keep them private instead of exporting them.
 Export-Package: \
 	kafka.*,\
 	common.message.*,\
+	!org.apache.kafka.shaded.*,\
 	org.apache.kafka.*
+-privatepackage: \
+	org.apache.kafka.shaded.*
+
+# org.apache.commons.io is referenced only by the shaded commons-net FTP/Telnet/NNTP
+# clients, which Kafka never calls (it only uses SubnetUtils/SubnetUtils6) -> optional.
 Import-Package: \
 	sun*;'resolution:'=optional,\
 	com.google*;'resolution:'=optional,\
 	com.ibm*;'resolution:'=optional,\
 	io.grpc*;'resolution:'=optional,\
+	org.apache.commons.io*;'resolution:'=optional,\
 	org.ietf*;'resolution:'=optional,\
 	org.jose*;'resolution:'=optional,\
 	*

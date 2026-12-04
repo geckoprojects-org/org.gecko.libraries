@@ -3,11 +3,8 @@
 -runrequires: bnd.identity;id='org.apache.jena.shacl'
 -runbundles: \
 	com.github.andrewoma.dexx.collection;version='[0.7.0,0.7.1)',\
-	com.github.ben-manes.caffeine;version='[3.2.4,3.2.5)',\
-	org.apache.commons.commons-codec;version='[1.22.0,1.22.1)',\
 	org.apache.commons.commons-compress;version='[1.28.0,1.28.1)',\
 	org.apache.commons.commons-io;version='[2.22.0,2.22.1)',\
-	org.apache.commons.lang3;version='[3.20.0,3.20.1)',\
 	org.apache.jena.base;version=snapshot,\
 	slf4j.api;version='[1.7.36,1.7.37)',\
 	slf4j.simple;version='[1.7.36,1.7.37)',\
@@ -15,9 +12,6 @@
 	com.apicatalog.titanium.json.ld;version=snapshot,\
 	com.apicatalog.titanium.rdf.api;version=snapshot,\
 	com.apicatalog.titanium.rdf.n.quads;version=snapshot,\
-	com.google.gson;version='[2.14.0,2.14.1)',\
-	com.google.protobuf;version='[4.35.1,4.35.2)',\
-	org.apache.commons.commons-collections4;version='[4.5.0,4.5.1)',\
 	org.apache.commons.commons-csv;version='[1.14.1,1.14.2)',\
 	org.apache.jena.arq;version=snapshot,\
 	org.apache.jena.core;version=snapshot,\
@@ -26,4 +20,11 @@
 	org.eclipse.parsson.jakarta.json;version='[1.1.7,1.1.8)',\
 	org.roaringbitmap.roaringbitmap;version=snapshot,\
 	org.apache.jena.shacl;version=snapshot,\
-	com.apicatalog.titanium.tree.io.api;version=snapshot
+	com.apicatalog.titanium.tree.io.api;version=snapshot,\
+	com.github.ben-manes.caffeine;version='[3.3.1,3.3.2)',\
+	com.google.gson;version='[2.15.0,2.15.1)',\
+	com.google.protobuf;version='[4.36.2,4.36.3)',\
+	org.apache.aries.spifly.dynamic.framework.extension;version='[1.3.7,1.3.8)',\
+	org.apache.commons.commons-codec;version='[1.23.0,1.23.1)',\
+	org.apache.commons.commons-collections4;version='[4.6.0,4.6.1)',\
+	org.apache.commons.lang3;version='[3.22.0,3.22.1)'

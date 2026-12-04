@@ -1,4 +1,4 @@
-lib.version: 2.5.4
+lib.version: 3.0.0
 
 -buildpath:  \
 	net.datafaker:datafaker;version=${lib.version}
@@ -16,4 +16,9 @@ Bundle-Name: Re-packaged of net.datafaker JAR
 Bundle-Vendor: Datafaker-Net
 Bundle-SymbolicName: net.datafaker
 
-Export-Package: net.*
+Export-Package: \
+	!net.datafaker.shaded.*,\
+	net.datafaker*
+	
+-privatepackage: \
+	net.datafaker.shaded.*

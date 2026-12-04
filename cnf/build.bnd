@@ -57,14 +57,6 @@ javac.target: 21
         readOnly=true; \
         poll.time=-1; \
         name="Sejda"
--plugin.20.OSGiServlet: \
-    aQute.bnd.repository.maven.provider.MavenBndRepository; \
-        snapshotUrl="https://oss.sonatype.org/content/repositories/snapshots/"; \
-        releaseUrl=https://repo.maven.apache.org/maven2/; \
-        index=${.}/library_specific/osgi-servlet.mvn; \
-        readOnly=true; \
-        poll.time=-1; \
-        name="OSGiServlet"
 -plugin.19.Apicurio: \
     aQute.bnd.repository.maven.provider.MavenBndRepository; \
         snapshotUrl="https://oss.sonatype.org/content/repositories/snapshots/"; \
@@ -89,15 +81,6 @@ javac.target: 21
         readOnly=true; \
         poll.time=-1; \
         name="Tess4j"
--plugin.16.MCP: \
-    aQute.bnd.repository.maven.provider.MavenBndRepository; \
-        snapshotUrl="https://oss.sonatype.org/content/repositories/snapshots/"; \
-        releaseUrl=https://repo.maven.apache.org/maven2/; \
-        index=${.}/library_specific/model-context-protocol.mvn; \
-        readOnly=true; \
-        poll.time=-1; \
-        name="MCP"
-
 -plugin.15.Kotlin: \
     aQute.bnd.repository.maven.provider.MavenBndRepository; \
         snapshotUrl="https://oss.sonatype.org/content/repositories/snapshots/"; \
@@ -106,14 +89,6 @@ javac.target: 21
         readOnly=true; \
         poll.time=-1; \
         name="Kotlin"
--plugin.14.OKHttp: \
-    aQute.bnd.repository.maven.provider.MavenBndRepository; \
-        snapshotUrl="https://oss.sonatype.org/content/repositories/snapshots/"; \
-        releaseUrl=https://repo.maven.apache.org/maven2/; \
-        index=${.}/library_specific/okhttp.mvn; \
-        readOnly=true; \
-        poll.time=-1; \
-        name="OKHttp"
 -plugin.13.Minio: \
     aQute.bnd.repository.maven.provider.MavenBndRepository; \
         snapshotUrl="https://oss.sonatype.org/content/repositories/snapshots/"; \
@@ -176,16 +151,7 @@ javac.target: 21
         readOnly=true; \
         poll.time=-1; \
         name="Http5"
-
--plugin.6.Conscrypt: \
-    aQute.bnd.repository.maven.provider.MavenBndRepository; \
-        snapshotUrl="https://oss.sonatype.org/content/repositories/snapshots/"; \
-        releaseUrl=https://repo.maven.apache.org/maven2/; \
-        index=${.}/library_specific/conscrypt.mvn; \
-        readOnly=true; \
-        poll.time=-1; \
-        name="Conscrypt"
-
+        
 -plugin.6.Camunda: \
     aQute.bnd.repository.maven.provider.MavenBndRepository; \
         snapshotUrl="https://oss.sonatype.org/content/repositories/snapshots/"; \

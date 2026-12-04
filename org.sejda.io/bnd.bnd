@@ -1,4 +1,4 @@
-lib.version: 4.0.0.M4
+lib.version: 6.0.0.M3
 
 -buildpath:  \
 	org.sejda:sejda-io;version=${lib.version}
